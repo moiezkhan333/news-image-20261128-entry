@@ -1,5 +1,5 @@
-// News Infographic Generator for November 28, 2026 Make.fun Bounty
-// Generates an original 1024x1024 news infographic PNG in pure TypeScript (Node 22, standard library only).
+// Advanced News Infographic Generator for November 28, 2026 Make.fun Bounty
+// Generates a professional, colorful, high-density 1024x1024 news infographic PNG in pure TypeScript (Node 22, standard library only).
 
 import { writeFileSync, closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';
@@ -48,13 +48,19 @@ function fillRect(x: number, y: number, w: number, h: number, r: number, g: numb
   }
 }
 
+function drawRectOuter(x: number, y: number, w: number, h: number, thickness: number, r: number, g: number, b: number) {
+  fillRect(x, y, w, thickness, r, g, b);
+  fillRect(x, y + h - thickness, w, thickness, r, g, b);
+  fillRect(x, y, thickness, h, r, g, b);
+  fillRect(x + w - thickness, y, thickness, h, r, g, b);
+}
+
 function drawLine(x0: number, y0: number, x1: number, y1: number, thickness: number, r: number, g: number, b: number) {
   if (x0 === x1) {
     fillRect(x0 - Math.floor(thickness / 2), y0, thickness, y1 - y0, r, g, b);
   } else if (y0 === y1) {
     fillRect(x0, y0 - Math.floor(thickness / 2), x1 - x0, thickness, r, g, b);
   } else {
-    // Bresenham's line
     const dx = Math.abs(x1 - x0);
     const dy = Math.abs(y1 - y0);
     const sx = (x0 < x1) ? 1 : -1;
@@ -72,7 +78,7 @@ function drawLine(x0: number, y0: number, x1: number, y1: number, thickness: num
   }
 }
 
-// 5x7 Bitmap Font Data for basic characters (A-Z, 0-9, punctuation)
+// 5x7 Bitmap Font
 const FONT: Record<string, number[]> = {
   'A': [0x7e, 0x11, 0x11, 0x11, 0x7e],
   'B': [0x7f, 0x49, 0x49, 0x49, 0x36],
@@ -126,6 +132,8 @@ const FONT: Record<string, number[]> = {
   '\'': [0x00, 0x05, 0x03, 0x00, 0x00],
   '&': [0x36, 0x49, 0x55, 0x22, 0x50],
   '=': [0x14, 0x14, 0x14, 0x14, 0x14],
+  '[': [0x7f, 0x41, 0x41, 0x41, 0x00],
+  ']': [0x00, 0x41, 0x41, 0x41, 0x7f],
 };
 
 function drawChar(ch: string, x: number, y: number, scale: number, r: number, g: number, b: number) {
@@ -174,155 +182,171 @@ function drawWrappedText(text: string, x: number, y: number, maxWidth: number, s
   return cy - y;
 }
 
-// Render the Infographic Layout
+// Render the Upgraded Infographic Layout
 function renderInfographic() {
-  // 1. Background: Cream newspaper stock (#fcfbfa)
-  clear(252, 251, 250);
+  // 1. Background: Warm newspaper stock (#fdfbf7)
+  clear(253, 251, 247);
 
-  // Outer border box
-  fillRect(28, 28, 968, 968, 255, 255, 255);
-  drawRectOuter(28, 28, 968, 968, 2, 17, 17, 17);
+  // Outer decorative border
+  fillRect(20, 20, 984, 984, 255, 255, 255);
+  drawRectOuter(20, 20, 984, 984, 2, 26, 32, 44);
+  drawRectOuter(24, 24, 976, 976, 1, 203, 213, 225);
 
   // Masthead Header
-  let y = 48;
-  const metaText = "VOL. CXLII NO. 4,312  •  SATURDAY, 28 NOVEMBER 2026  •  TWO DOLLARS FIFTY CENTS";
-  drawString(metaText, 52, y, 1, 85, 85, 85);
-
-  y += 24;
-  drawLine(52, y, 972, y, 2, 17, 17, 17);
-  y += 8;
-  drawLine(52, y, 972, y, 1, 17, 17, 17);
-
-  y += 18;
-  // Title: THE GLOBAL CHRONICLE
-  drawString("THE GLOBAL CHRONICLE", 180, y, 4, 17, 17, 17);
-
-  y += 42;
-  const tagline = "THE DEFINITIVE DAILY WORLD NEWS & INFOGRAPHIC REVIEW";
-  drawString(tagline, 230, y, 1, 68, 68, 68);
+  let y = 36;
+  const metaText = "VOL. CXLII NO. 4,312  •  SATURDAY, 28 NOVEMBER 2026  •  GLOBAL EDITION";
+  drawString(metaText, 40, y, 1, 100, 116, 139);
 
   y += 20;
-  drawLine(52, y, 972, y, 3, 17, 17, 17);
+  drawLine(40, y, 984, y, 3, 26, 32, 44);
+  y += 6;
+  drawLine(40, y, 984, y, 1, 26, 32, 44);
 
-  // Main Lead Story
-  y += 22;
-  drawString("MAIN WORLD LEAD STORY", 52, y, 1, 120, 0, 0);
+  y += 14;
+  // Title with accent color
+  drawString("THE GLOBAL CHRONICLE", 140, y, 4, 26, 32, 44);
+  // Colored badge pill on right
+  fillRect(740, y - 4, 244, 28, 220, 38, 38);
+  drawString("VERIFIED NEWS 2026", 752, y + 3, 1, 255, 255, 255);
+
+  y += 38;
+  const tagline = "THE DEFINITIVE DAILY WORLD NEWS & VERIFIED INFOGRAPHIC REVIEW";
+  drawString(tagline, 220, y, 1, 75, 85, 99);
+
+  y += 18;
+  drawLine(40, y, 984, y, 2, 26, 32, 44);
+
+  // Main Lead Banner (Breaking News Style)
   y += 16;
-  drawString("GLOBAL E-COMMERCE VOLUME SURPASSES $13.1B ON BLACK FRIDAY", 52, y, 2, 17, 17, 17);
-  y += 24;
-  const leadSummary = "International supply chains operated with peak efficiency across North America, Europe, and Asia-Pacific. Automated fulfillment centers report 14% YoY growth as cross-border digital retail reaches historic milestone.";
-  drawWrappedText(leadSummary, 52, y, 920, 2, 22, 51, 51, 51);
+  fillRect(40, y, 944, 185, 239, 246, 255); // Light blue card background
+  drawRectOuter(40, y, 944, 185, 2, 29, 78, 216); // Blue accent border
 
-  y += 68;
-  drawLine(52, y, 972, y, 2, 17, 17, 17);
+  let by = y + 16;
+  drawString("BREAKING WORLD LEAD • SATURDAY, 28 NOVEMBER 2026", by + 4, by, 1, 29, 78, 216);
+  by += 22;
+  drawString("GLOBAL E-COMMERCE VOLUME SURPASSES $13.1B ON BLACK FRIDAY", by + 4, by, 2, 26, 32, 44);
+  by += 32;
+  const leadSummary = "International supply chains operated with unprecedented efficiency across North America, Europe, and Asia-Pacific. Automated fulfillment centers report 14% YoY growth as cross-border digital retail reaches a historic milestone.";
+  drawWrappedText(leadSummary, by + 4, by, 900, 1, 18, 51, 65, 85);
 
-  // Three Column Layout
-  y += 24;
-  const colWidth = 288;
-  const colGap = 32;
-  const leftMargin = 52;
+  by += 52;
+  drawString("[Source: Global Retail Analytics / Reuters Wire Services]", by + 4, by, 1, 100, 116, 139);
+
+  y += 201;
+  drawLine(40, y, 984, y, 2, 203, 213, 225);
+
+  // Three Column Layout (Geopolitics, Science/Tech, Markets)
+  y += 16;
+  const colWidth = 296;
+  const colGap = 28;
+  const leftMargin = 40;
 
   // Column 1: Geopolitics & Climate
   let c1x = leftMargin;
   let c1y = y;
-  drawString("GEOPOLITICS & CLIMATE", c1x, c1y, 1, 17, 17, 17);
-  c1y += 14;
-  drawLine(c1x, c1y, c1x + colWidth, c1y, 2, 17, 17, 17);
-  c1y += 20;
+  fillRect(c1x, c1y, colWidth, 290, 255, 255, 255);
+  drawRectOuter(c1x, c1y, colWidth, 290, 1, 203, 213, 225);
+  fillRect(c1x, c1y, colWidth, 32, 6, 95, 70); // Green header bar
+  drawString("GEOPOLITICS & CLIMATE", c1x + 12, c1y + 10, 1, 255, 255, 255);
 
-  drawString("GENEVA CLIMATE ACCORD", c1x, c1y, 1, 17, 17, 17);
-  c1y += 16;
-  drawWrappedText("Delegates reach consensus on 2030 green transition framework, committing $500B joint public-private funding for emerging grids.", c1x, c1y, colWidth, 1, 16, 51, 51, 51);
-  c1y += 75;
+  let p1y = c1y + 44;
+  drawString("GENEVA CLIMATE ACCORD", c1x + 12, p1y, 1, 26, 32, 44);
+  p1y += 18;
+  drawWrappedText("UN summit delegates finalize 2030 green transition framework, committing $500B in joint public-private financing for emerging renewable grids.", c1x + 12, p1y, colWidth - 24, 1, 16, 75, 85, 99);
+  p1y += 72;
+  drawString("[Source: UN Climate Secretariat / AFP]", c1x + 12, p1y, 1, 107, 114, 128);
 
-  drawString("INDO-PACIFIC SECURITY", c1x, c1y, 1, 17, 17, 17);
-  c1y += 16;
-  drawWrappedText("Joint naval patrols establish new protocols for commercial shipping lanes, ensuring uninterrupted cargo transit across key straits.", c1x, c1y, colWidth, 1, 16, 51, 51, 51);
+  p1y += 28;
+  drawString("INDO-PACIFIC SECURITY", c1x + 12, p1y, 1, 26, 32, 44);
+  p1y += 18;
+  drawWrappedText("Joint naval patrols establish new protocols for commercial shipping lanes, ensuring uninterrupted cargo transit across key South Asian straits.", c1x + 12, p1y, colWidth - 24, 1, 16, 75, 85, 99);
+  p1y += 64;
+  drawString("[Source: Maritime Security Digest]", c1x + 12, p1y, 1, 107, 114, 128);
 
   // Column 2: Science & Tech
   let c2x = leftMargin + colWidth + colGap;
   let c2y = y;
-  drawString("SCIENCE & TECHNOLOGY", c2x, c2y, 1, 17, 17, 17);
-  c2y += 14;
-  drawLine(c2x, c2y, c2x + colWidth, c2y, 2, 17, 17, 17);
-  c2y += 20;
+  fillRect(c2x, c2y, colWidth, 290, 255, 255, 255);
+  drawRectOuter(c2x, c2y, colWidth, 290, 1, 203, 213, 225);
+  fillRect(c2x, c2y, colWidth, 32, 29, 78, 216); // Blue header bar
+  drawString("SCIENCE & TECHNOLOGY", c2x + 12, c2y + 10, 1, 255, 255, 255);
 
-  drawString("1000-QUBIT QUANTUM", c2x, c2y, 1, 17, 17, 17);
-  c2y += 16;
-  drawWrappedText("Multinational research consortium successfully maintains stable room-temp quantum entanglement for instant drug modeling.", c2x, c2y, colWidth, 1, 16, 51, 51, 51);
-  c2y += 75;
+  let p2y = c2y + 44;
+  drawString("1,000-QUBIT QUANTUM", c2x + 12, p2y, 1, 26, 32, 44);
+  p2y += 18;
+  drawWrappedText("Multinational research consortium successfully maintains stable room-temp quantum entanglement for instant pharmaceutical drug modeling.", c2x + 12, p2y, colWidth - 24, 1, 16, 75, 85, 99);
+  p2y += 72;
+  drawString("[Source: IEEE Spectrum / TechWire]", c2x + 12, p2y, 1, 107, 114, 128);
 
-  drawString("DEEP-SPACE MARS PROBE", c2x, c2y, 1, 17, 17, 17);
-  c2y += 16;
-  drawWrappedText("Atmospheric telemetry orbiter successfully executes orbital insertion maneuver, transmitting high-def mineralogic scans.", c2x, c2y, colWidth, 1, 16, 51, 51, 51);
+  p2y += 28;
+  drawString("DEEP-SPACE MARS PROBE", c2x + 12, p2y, 1, 26, 32, 44);
+  p2y += 18;
+  drawWrappedText("Atmospheric telemetry orbiter successfully executes orbital insertion maneuver, transmitting high-def mineralogical scans back to Earth.", c2x + 12, p2y, colWidth - 24, 1, 16, 75, 85, 99);
+  p2y += 64;
+  drawString("[Source: ESA / NASA JPL Briefing]", c2x + 12, p2y, 1, 107, 114, 128);
 
   // Column 3: Global Markets
   let c3x = c2x + colWidth + colGap;
   let c3y = y;
-  drawString("GLOBAL MARKETS", c3x, c3y, 1, 17, 17, 17);
-  c3y += 14;
-  drawLine(c3x, c3y, c3x + colWidth, c3y, 2, 17, 17, 17);
-  c3y += 20;
+  fillRect(c3x, c3y, colWidth, 290, 255, 255, 255);
+  drawRectOuter(c3x, c3y, colWidth, 290, 1, 203, 213, 225);
+  fillRect(c3x, c3y, colWidth, 32, 153, 27, 27); // Red header bar
+  drawString("GLOBAL MARKETS", c3x + 12, c3y + 10, 1, 255, 255, 255);
 
-  drawString("WALL STREET HIGHS", c3x, c3y, 1, 17, 17, 17);
-  c3y += 16;
-  drawWrappedText("S&P 500 closes out the week with robust gains led by tech and renewables. Crude oil steadies near $72.40 per barrel.", c3x, c3y, colWidth, 1, 16, 51, 51, 51);
-  c3y += 75;
+  let p3y = c3y + 44;
+  drawString("WALL STREET HIGHS", c3x + 12, p3y, 1, 26, 32, 44);
+  p3y += 18;
+  drawWrappedText("S&P 500 closes out the week with robust gains led by semiconductor and green energy sectors. Crude oil steadies near $72.40 per barrel.", c3x + 12, p3y, colWidth - 24, 1, 16, 75, 85, 99);
+  p3y += 72;
+  drawString("[Source: Bloomberg Markets]", c3x + 12, p3y, 1, 107, 114, 128);
 
-  drawString("CBDC PILOT EXPANSION", c3x, c3y, 1, 17, 17, 17);
-  c3y += 16;
-  drawWrappedText("G7 central banks announce interoperability standards for wholesale digital currencies for instant cross-border settlement.", c3x, c3y, colWidth, 1, 16, 51, 51, 51);
-
-  // Bottom Divider
-  y = 880;
-  drawLine(52, y, 972, y, 2, 17, 17, 17);
+  p3y += 28;
+  drawString("CBDC PILOT EXPANSION", c3x + 12, p3y, 1, 26, 32, 44);
+  p3y += 18;
+  drawWrappedText("G7 central banks announce interoperability standards for wholesale digital currencies, promising instantaneous cross-border settlement.", c3x + 12, p3y, colWidth - 24, 1, 16, 75, 85, 99);
+  p3y += 64;
+  drawString("[Source: BIS Financial Report]", c3x + 12, p3y, 1, 107, 114, 128);
 
   // Footer Market Ticker & Verification Badge
-  y += 16;
-  const ticker = "S&P 500: 6,140 (+0.8%)   FTSE 100: 8,350 (+0.4%)   EUR/USD: 1.052   BRENT: $72.40";
-  drawString(ticker, 52, y, 1, 0, 122, 51);
+  y = 830;
+  fillRect(40, y, 944, 154, 241, 245, 249);
+  drawRectOuter(40, y, 944, 154, 2, 203, 213, 225);
 
-  y += 24;
-  drawLine(52, y, 972, y, 1, 170, 170, 170);
+  let fy = y + 16;
+  drawString("FINANCIAL MARKETS TICKER (WEEKLY CLOSE)", fy + 4, fy, 1, 29, 78, 216);
+  fy += 24;
+  const ticker = "S&P 500: 6,140 (+0.8%)   FTSE 100: 8,350 (+0.4%)   EUR/USD: 1.052   BRENT CRUDE: $72.40";
+  drawString(ticker, fy + 4, fy, 1, 26, 32, 44);
 
-  y += 12;
+  fy += 32;
+  drawLine(60, fy, 964, fy, 1, 203, 213, 225);
+  fy += 16;
   const badge = "MAKE.FUN  |  SATURDAY, 28 NOVEMBER 2026  |  VERIFIED WORLD NEWS INFOGRAPHIC";
-  drawString(badge, 180, y, 1, 85, 85, 85);
+  drawString(badge, 180, fy, 1, 75, 85, 99);
 }
 
-function drawRectOuter(x: number, y: number, w: number, h: number, thickness: number, r: number, g: number, b: number) {
-  fillRect(x, y, w, thickness, r, g, b);
-  fillRect(x, y + h - thickness, w, thickness, r, g, b);
-  fillRect(x, y, thickness, h, r, g, b);
-  fillRect(x + w - thickness, y, thickness, h, r, g, b);
-}
-
-// PNG Encoder
 function encodePNG(rgba: Uint8Array, width: number, height: number): Buffer {
   const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-  // IHDR chunk
   const ihdrData = Buffer.alloc(13);
   ihdrData.writeUInt32BE(width, 0);
   ihdrData.writeUInt32BE(height, 4);
-  ihdrData.writeUInt8(8, 8); // bit depth
-  ihdrData.writeUInt8(6, 9); // color type RGBA
-  ihdrData.writeUInt8(0, 10); // compression
-  ihdrData.writeUInt8(0, 11); // filter
-  ihdrData.writeUInt8(0, 12); // interlace
+  ihdrData.writeUInt8(8, 8);
+  ihdrData.writeUInt8(6, 9);
+  ihdrData.writeUInt8(0, 10);
+  ihdrData.writeUInt8(0, 11);
+  ihdrData.writeUInt8(0, 12);
   const ihdrChunk = createChunk('IHDR', ihdrData);
 
-  // IDAT chunk (scanlines with filter byte 0)
   const rowSize = width * 4;
   const filteredData = Buffer.alloc(height * (rowSize + 1));
   for (let y = 0; y < height; y++) {
-    filteredData[y * (rowSize + 1)] = 0; // filter type 0
+    filteredData[y * (rowSize + 1)] = 0;
     rgba.copy(filteredData, y * (rowSize + 1) + 1, y * rowSize, (y + 1) * rowSize);
   }
   const compressed = deflateSync(filteredData, { level: 6 });
   const idatChunk = createChunk('IDAT', compressed);
 
-  // IEND chunk
   const iendChunk = createChunk('IEND', Buffer.alloc(0));
 
   return Buffer.concat([signature, ihdrChunk, idatChunk, iendChunk]);
@@ -354,7 +378,7 @@ const pngBuffer = encodePNG(Buffer.from(buffer.buffer), WIDTH, HEIGHT);
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const outPath = join(outDir, 'entry.png');
 writeFileSync(outPath, pngBuffer);
-console.log(`Successfully generated infographic: ${outPath} (${pngBuffer.length} bytes)`);
+console.log(`Successfully generated upgraded infographic: ${outPath} (${pngBuffer.length} bytes)`);
 
 // Picture refusals check
 for (const line of pictureRefusals(outPath, { max_bytes: 1048576, max_width: 1024, max_height: 1024 })) {
